@@ -29,20 +29,44 @@
             <button class="tendina-btn" onclick="toggleTendina('sorteggio2')">Sorteggio Lyon League Holidays</button>
             <button class="tendina-btn" onclick="toggleTendina('dadoCarte')">Dado e Carte</button>
             <button class="tendina-btn" onclick="toggleTendina('gettoni')">Gettoni Penalità</button>
+            <button class="tendina-btn" onclick="toggleTendina('partita')">Partita</button>
         </div>
 
-        <!-- SEZIONE 1: Sorteggio 1 -->
+        <!-- SEZIONE 1: Sorteggio Base -->
         <div id="sorteggio1" class="tendina-content active">
             <div class="box-sorteggio">
+            
                 <h2>Sorteggio Incontri Lyon League</h2>
-                <input id="a" placeholder="Valore A"><br>
-                <input id="b" placeholder="Valore B"><br>
-                <input id="c" placeholder="Valore C"><br>
-                <div class="btn-row">
-                    <button class="simula" onclick="simula()">SIMULA</button>
+            
+                <div style="text-align:center; margin:20px 0;">
+                    <label for="numeroSquadre"><b>Numero squadre:</b></label>
+                    <select id="numeroSquadre" onchange="aggiornaCampi()"
+                        style="padding:10px; margin:10px; border-radius:8px;">
+                        <option value="3">3 squadre</option>
+                        <option value="4">4 squadre</option>
+                    </select>
+                </div>
+            
+                <div id="campiSquadre" style="display:flex; flex-direction:column; gap:10px; max-width:300px; margin:auto;">
+                    <input id="squadra0" placeholder="Squadra 1" style="padding:10px; border-radius:8px;">
+                    <input id="squadra1" placeholder="Squadra 2" style="padding:10px; border-radius:8px;">
+                    <input id="squadra2" placeholder="Squadra 3" style="padding:10px; border-radius:8px;">
+                </div>
+            
+                <div class="btn-row" style="margin-top:20px;">
+                    <button class="simula" onclick="generaSorteggio()">GENERA SORTEGGIO</button>
                     <button class="reset" onclick="resetta()">RESET</button>
                 </div>
-                <div id="contenitore"></div>
+            
+                <div id="contenitore" style="margin-top:25px;"></div>
+            
+                <div style="text-align:center; margin-top:15px;">
+                    <button id="prossimaGiornata" class="simula"
+                        onclick="mostraProssimaGiornata()" style="display:none;">
+                        MOSTRA PROSSIMA GIORNATA
+                    </button>
+                </div>
+            
             </div>
         </div>
 
@@ -88,12 +112,10 @@
             <div class="gettoni-box">
                 <!-- SQUADRA 1 -->
                 <div class="squadra-gettoni">
-                    <img class="logo-squadra" src="https://i.postimg.cc/XZpR17qR/Black-Rage.png" alt="Logo Black Rage">
+                    <img class="logo-squadra" src="./img/loghi/BlackRage.png" alt="Logo Black Rage">
                     <div class="gettoni">
-                        <div class="gettone penalita">
-                            <div class="balloon">Disordine in Lyon League Summer Edition 2026.</div>
-                        </div>
-                        <div class="gettone penalita"><div class="balloon">Art 14.4.2 in data 17/10/2026</div></div>
+                        <div class="gettone penalita"><div class="balloon">Art 4.4.4B in data 17/10/2026</div></div>
+                        <div class="gettone penalita"><div class="balloon">Art 4.4.1B in data 25/10/2026</div></div>
                         <div class="gettone"></div>
                         <div class="gettone"></div>
                         <div class="gettone"></div>
@@ -102,9 +124,10 @@
 
                 <!-- SQUADRA 2 -->
                 <div class="squadra-gettoni">
-                    <img class="logo-squadra" src="https://i.postimg.cc/B6sQYZCk/Flash-Tigers-Logo.png" alt="Logo Flash Tiger">
+                    <img class="logo-squadra" src="./img/loghi/FlashTigersLogo.PNG" alt="Logo Flash Tiger">
                     <div class="gettoni">
-                        <div class="ammonizione"><div class="balloon">Art 15.2.1 in data 19/09/2026</div></div>
+                        <!-- <div class="ammonizione"><div class="balloon">Art 15.2.1 in data 19/09/2026</div></div> -->
+                        <div class="gettone"></div>
                         <div class="gettone"></div>
                         <div class="gettone"></div>
                         <div class="gettone"></div>
@@ -114,7 +137,7 @@
 
                 <!-- SQUADRA 3 -->
                 <div class="squadra-gettoni">
-                    <img class="logo-squadra" src="https://i.postimg.cc/28ZGfvQh/Rato-n-FC.png" alt="Logo Ratòn FC">
+                    <img class="logo-squadra" src="./img/loghi/RatonLogo.PNG" alt="Logo Ratòn FC">
                     <div class="gettoni">
                         <div class="gettone"></div>
                         <div class="gettone"></div>
@@ -127,203 +150,267 @@
         </div>
     </div>
 
-    <script>
-        // Funzione modificata: gestisce SOLO la visualizzazione delle tendine
-        function toggleTendina(id) {
-            const contents = document.querySelectorAll('.tendina-content');
-            contents.forEach(content => content.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-        }
 
-        // --- SCRIPT SORTEGGIO 1 ---
-        let gruppi = [];
-        let indice = 0;
+        <!-- ================= PARTITA ================= -->
+        <div id="partita" class="tendina-content">
         
-        function prepara() {
-            const A = document.getElementById("a").value.trim();
-            const B = document.getElementById("b").value.trim();
-            const C = document.getElementById("c").value.trim();
+            <div class="match-console">
             
-            if (!A || !B || !C) {
-                alert("Inserisci tutti i valori");
-                return;
-            }
+                <!-- INTESTAZIONE -->
+                <div class="match-header">
+                    <div>
+                        <span class="match-eyebrow">LYON LEAGUE · MANAGEMENT</span>
+                        <h2>Match Control</h2>
+                    </div>
+                    <span class="live-indicator" id="statoPartita">
+                        IN ATTESA
+                    </span>
+                </div>
             
-            gruppi = [
-                { nome: A, incontri: [`${A} - ${B}`, `${A} - ${C}`] },
-                { nome: B, incontri: [`${B} - ${C}`, `${B} - ${A}`] },
-                { nome: C, incontri: [`${C} - ${A}`, `${C} - ${B}`] }
-            ];
+                <!-- CRONOMETRO PRINCIPALE -->
+                <div class="match-clock">
+                
+                    <span class="clock-label">TEMPO DI GIOCO</span>
+                
+                    <div id="cronometroPartita" class="clock-display">
+                        00:00
+                    </div>
+                
+                    <div class="clock-progress">
+                        <div id="clockProgressBar"></div>
+                    </div>
+                
+                    <div class="clock-limit">DURATA MASSIMA · 20:00</div>
+                
+                    <div class="clock-buttons">
+                        <button id="btnAvviaPartita"
+                            class="clock-start"
+                            onclick="avviaPartita()">
+                            AVVIA PARTITA
+                        </button>
+                    
+                        <button id="btnRiprendiPartita"
+                            class="clock-resume"
+                            onclick="riprendiPartita()"
+                            style="display:none;">
+                            RIPRENDI
+                        </button>
+                    
+                        <button id="btnPausaPartita"
+                            class="clock-pause"
+                            onclick="pausaPartita()"
+                            style="display:none;">
+                            PAUSA
+                        </button>
+                    
+                        <button id="btnChiudiPartita"
+                            class="clock-close"
+                            onclick="chiudiPartita()"
+                            style="display:none;">
+                            CHIUDI PARTITA
+                        </button>
+                    </div>
+                
+                    <button class="clock-reset"
+                        onclick="resettaPartita()">
+                        RESET PARTITA
+                    </button>
+                
+                </div>
             
-            for (let i = gruppi.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [gruppi[i], gruppi[j]] = [gruppi[j], gruppi[i]];
-            }
-            indice = 0;
-        }
-
-        function simula() {
-            if (gruppi.length === 0) {
-                prepara();
-            }
-            if (indice >= gruppi.length) return;
+                <!-- SELEZIONE DELLE SQUADRE -->
+                <div class="match-team-selectors">
+                
+                    <div>
+                        <label for="teamSinistra">SQUADRA SINISTRA</label>
+                        <select id="teamSinistra"
+                            onchange="aggiornaSquadrePartita()">
+                        </select>
+                    </div>
+                
+                    <div>
+                        <label for="teamDestra">SQUADRA DESTRA</label>
+                        <select id="teamDestra"
+                            onchange="aggiornaSquadrePartita()">
+                        </select>
+                    </div>
+                
+                </div>
             
-            const g = gruppi[indice];
-            const div = document.createElement("div");
-            div.className = "blocco";
-            div.innerHTML = `<strong>${indice + 1})</strong><br>${g.incontri[0]}<br>${g.incontri[1]}`;
+                <!-- TABELLONE -->
+                <div class="scoreboard">
+                
+                    <!-- SQUADRA SINISTRA -->
+                    <div class="score-team" id="boxTeamSinistra">
+                    
+                        <div class="team-name" id="nomeTeamSinistra">
+                            BLACK RAGE
+                        </div>
+                    
+                        <div class="score-actions">
+                            <button class="score-minus"
+                                onclick="modificaPunteggio(0, -1)">
+                                −
+                            </button>
+                        
+                            <button class="score-number"
+                                id="punteggioSinistra"
+                                onclick="modificaPunteggio(0, 1)">
+                                0
+                            </button>
+                        </div>
+                    
+                        <div class="team-timers">
+                        
+                            <div class="timer-control">
+                                <button id="cambioSinistra"
+                                    onclick="avviaTimerSecondario(0, 'cambio')">
+                                    CAMBIO
+                                </button>
+                            </div>
+                        
+                            <div class="timer-control">
+                                <button id="espulsioneSinistra"
+                                    onclick="avviaTimerSecondario(0, 'espulsione')">
+                                    ESPULSIONE
+                                </button>
+                            </div>
+                        
+                        </div>
+                    
+                    </div>
+                
+                    <!-- SQUADRA DESTRA -->
+                    <div class="score-team" id="boxTeamDestra">
+                    
+                        <div class="team-name" id="nomeTeamDestra">
+                            FLASH TIGERS
+                        </div>
+                    
+                        <div class="score-actions">
+                            <button class="score-minus"
+                                onclick="modificaPunteggio(1, -1)">
+                                −
+                            </button>
+                        
+                            <button class="score-number"
+                                id="punteggioDestra"
+                                onclick="modificaPunteggio(1, 1)">
+                                0
+                            </button>
+                        </div>
+                    
+                        <div class="team-timers">
+                        
+                            <div class="timer-control">
+                                <button id="cambioDestra"
+                                    onclick="avviaTimerSecondario(1, 'cambio')">
+                                    CAMBIO
+                                </button>
+                            </div>
+                        
+                            <div class="timer-control">
+                                <button id="espulsioneDestra"
+                                    onclick="avviaTimerSecondario(1, 'espulsione')">
+                                    ESPULSIONE
+                                </button>
+                            </div>
+                        
+                        </div>
+                    
+                    </div>
+                
+                </div>
             
-            document.getElementById("contenitore").appendChild(div);
-            indice++;
-        }
+                <p class="score-hint">
+                    Clicca sul punteggio per aggiungere un gol.
+                    Usa − per correggere un errore.
+                </p>
+            
+                <!-- REGISTRAZIONE EVENTI -->
+                <div class="event-panel">
+                
+                    <div class="event-heading">
+                        <div>
+                            <span class="match-eyebrow">MATCH LOG</span>
+                            <h2>Registrazione rapida</h2>
+                        </div>
+                    </div>
+                
+                    <div class="event-form">
+                    
+                        <label for="tipoEvento">TIPO DI EVENTO</label>
+                    
+                        <select id="tipoEvento"
+                            onchange="aggiornaMenuEvento()">
+                    
+                            <option value="gol">⚽ Gol</option>
+                            <option value="giallo">🟨 Cartellino giallo</option>
+                            <option value="rosso">🟥 Cartellino rosso</option>
+                    
+                        </select>
+                    
+                        <label for="squadraEvento">SQUADRA</label>
+                    
+                        <select id="squadraEvento"
+                            onchange="aggiornaGiocatoriEvento()">
+                        </select>
+                    
+                        <label for="giocatoreEvento">GIOCATORE</label>
+                    
+                        <select id="giocatoreEvento">
+                        </select>
+                    
+                        <div id="assistContainer">
+                        
+                            <label for="assistEvento">ASSIST (FACOLTATIVO)</label>
+                        
+                            <select id="assistEvento">
+                            </select>
+                        
+                            <label class="autogol-option">
+                                <input type="checkbox"
+                                    id="autogolEvento"
+                                    onchange="aggiornaMenuEvento()">
+                                AUTOGOL
+                            </label>
+                        
+                        </div>
+                    
+                        <button class="register-event"
+                            onclick="registraEvento()">
+                            + REGISTRA EVENTO
+                        </button>
+                    
+                    </div>
+                
+                    <p id="messaggioEvento" class="event-message"></p>
+                
+                </div>
+            
+                <!-- REGISTRO EVENTI -->
+                <div class="event-history">
+                
+                    <div class="history-heading">
+                        <h3>Registro partita</h3>
+                    
+                        <button onclick="cancellaRegistroEventi()">
+                            SVUOTA REGISTRO
+                        </button>
+                    </div>
+                
+                    <div id="listaEventi">
+                        <p class="empty-history">
+                            Nessun evento registrato.
+                        </p>
+                    </div>
+                
+                </div>
+            
+            </div>
+        
+        </div>
 
-        function resetta() {
-            document.getElementById("contenitore").innerHTML = "";
-            gruppi = [];
-            indice = 0;
-        }
-
-        // --- SCRIPT SORTEGGIO 2 ---
-        function simulaPersonalizzato() {
-            const s1 = document.getElementById("p_a").value.trim();
-            const s2 = document.getElementById("p_b").value.trim();
-            const s3 = document.getElementById("p_c").value.trim();
-            const cont = document.getElementById("contenitore-personalizzato");
-
-            if (!s1 || !s2 || !s3) {
-                alert("Inserisci i nomi di tutte e 3 le squadre");
-                return;
-            }
-
-            cont.innerHTML = "";
-
-            let squadre = [s1, s2, s3];
-            for (let i = squadre.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [squadre[i], squadre[j]] = [squadre[j], squadre[i]];
-            }
-
-            const SqA = squadre[0];
-            const SqB = squadre[1];
-            const SqC = squadre[2];
-
-            const g1 = document.createElement("div");
-            g1.className = "blocco";
-            g1.innerHTML = `
-                <h3>GIORNATA 1</h3>
-                1° Match: <strong>${SqA} vs ${SqB}</strong> <small>(Riposa: ${SqC})</small><br>
-                2° Match: <strong>${SqB} vs ${SqC}</strong> <small>(Riposa: ${SqA})</small><br>
-                3° Match: <strong>${SqC} vs ${SqA}</strong> <small>(Riposa: ${SqB})</small>
-            `;
-            cont.appendChild(g1);
-
-            const g2 = document.createElement("div");
-            g2.className = "blocco";
-            g2.innerHTML = `
-                <h3>GIORNATA 2</h3>
-                1° Match: <strong>${SqB} vs ${SqC}</strong> <small>(Riposa: ${SqA})</small><br>
-                2° Match: <strong>${SqC} vs ${SqA}</strong> <small>(Riposa: ${SqB})</small><br>
-                3° Match: <strong>${SqA} vs ${SqB}</strong> <small>(Riposa: ${SqC})</small>
-            `;
-            cont.appendChild(g2);
-
-            const g3 = document.createElement("div");
-            g3.className = "blocco";
-            g3.innerHTML = `
-                <h3>GIORNATA 3</h3>
-                1° Match: <strong>${SqC} vs ${SqA}</strong> <small>(Riposa: ${SqB})</small><br>
-                2° Match: <strong>${SqA} vs ${SqB}</strong> <small>(Riposa: ${SqC})</small><br>
-                3° Match: <strong>${SqB} vs ${SqC}</strong> <small>(Riposa: ${SqA})</small>
-            `;
-            cont.appendChild(g3);
-        }
-
-        function resettaPersonalizzato() {
-            document.getElementById("contenitore-personalizzato").innerHTML = "";
-            document.getElementById("p_a").value = "";
-            document.getElementById("p_b").value = "";
-            document.getElementById("p_c").value = "";
-        }
-
-        /* ---------------- DADO ---------------- */
-        const configurazioniDado = {
-            1:[4],
-            2:[0,8],
-            3:[0,4,8],
-        };      
-
-        function mostraFaccia(numero) {
-            const dado = document.getElementById("dado");
-            dado.innerHTML = "";            
-
-            for (let i = 0; i < 9; i++) {
-                const cella = document.createElement("div");
-                cella.className = "punto";          
-
-                if (configurazioniDado[numero].includes(i)) {
-                    const classeDimensione = (numero === 1) ? "dado-logo logo-grande" : "dado-logo";    
-                    cella.innerHTML = `<img src="img/lyon-logo.png" class="${classeDimensione}" alt="logo">`;
-                }           
-
-                dado.appendChild(cella);
-            }
-        }
-       
-        const messaggiRisultato = {
-            1: "1VS1 CON PORTIERE <br> <h6> (CHE NON POTRÀ USCIRE DALLA PROPRIA METÀ DI CAMPO) </h6>",
-            2: "2VS2",
-            3: "3VS3"
-        };
-
-        function lanciaDado(){      
-            const dado = document.getElementById("dado");       
-            dado.classList.add("roll");     
-
-            setTimeout(()=>{        
-                const numero = Math.floor(Math.random()*3)+1;      
-                mostraFaccia(numero);
-                document.getElementById("risultatoDado").innerHTML = messaggiRisultato[numero];
-                dado.classList.remove("roll");      
-            },700);
-        }       
-
-        mostraFaccia(1);        
-
-        /* ---------------- CARTE ---------------- */       
-        const carte = [
-            { img:"img/cards/star-player.png", titolo:"STAR PLAYER" },      
-            { img:"img/cards/gol2x.png", titolo:"GOL 2X (3 min)" },      
-            { img:"img/cards/sospensione.png", titolo:"SOSPENSIONE (3 min)" },      
-            { img:"img/cards/rigore.png", titolo:"RIGORE" },      
-            { img:"img/cards/shootout.png", titolo:"SHOOTOUT" },      
-            { img:"img/cards/testa-croce.png", titolo:"TESTA O CROCE" },      
-            { img:"img/cards/jolly.png", titolo:"JOLLY: CARTA SCELTA, RUBA CARTA" }       
-        ];      
-
-        function pescaCarta(){
-            const carta = carte[Math.floor(Math.random()*carte.length)];   
-
-            document.getElementById("cartaPescata").innerHTML = `  
-                <div class="carta-pescata">  
-                    <img src="${carta.img}" class="immagine-carta" alt="${carta.titolo}">   
-                    <div class="carta-titolo">${carta.titolo}</div>   
-                </div>   
-            `;        
-        }
-
-        /* ---------------- GETTONI ---------------- */
-        const gettoni = document.querySelectorAll(".gettone, .ammonizione");
-
-        gettoni.forEach(function(gettone) {
-            gettone.addEventListener("click", function() {
-                gettoni.forEach(function(altroGettone) {
-                    if (altroGettone !== gettone) {
-                        altroGettone.classList.remove("mostra-balloon");
-                    }
-                });
-                gettone.classList.toggle("mostra-balloon");
-            });
-        });
-    </script>
+        <script src="scriptamm.js"></script>
 </body>
 </html>
