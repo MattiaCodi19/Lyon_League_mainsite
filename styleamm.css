@@ -482,3 +482,505 @@ button {
     pointer-events: auto;
     transform: translateX(-50%) scale(1);
 }
+
+
+/* ==========================================
+   LYON LEAGUE - MATCH CONTROL
+   STILE ROYAL
+========================================== */
+
+.match-console {
+    --royal-bg: #101522;
+    --royal-panel: #192235;
+    --royal-gold: #d8bd78;
+    --royal-text: #f0f1f5;
+
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--royal-bg);
+    color: var(--royal-text);
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.match-console * {
+    box-sizing: border-box;
+}
+
+.match-header,
+.event-heading,
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.match-header h2,
+.event-heading h2 {
+    margin: 5px 0 0;
+    font-size: 24px;
+}
+
+.match-eyebrow {
+    color: var(--royal-gold);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.live-indicator {
+    padding: 8px 13px;
+    border: 1px solid #525b6e;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #b8c0d0;
+}
+
+/* CRONOMETRO */
+
+.match-clock {
+    margin: 25px 0;
+    padding: 25px 15px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #202c43, #131a29);
+    border: 1px solid #35435d;
+    text-align: center;
+}
+
+.clock-label {
+    color: #c3c9d6;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.clock-display {
+    margin: 8px 0;
+    color: #f8e5a9;
+    font-size: clamp(55px, 10vw, 95px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
+}
+
+.clock-progress {
+    width: 80%;
+    height: 5px;
+    margin: 15px auto;
+    border-radius: 10px;
+    background: #39445a;
+    overflow: hidden;
+}
+
+#clockProgressBar {
+    height: 100%;
+    width: 0%;
+    background: var(--royal-gold);
+    transition: width 0.1s linear;
+}
+
+.clock-limit {
+    color: #aab3c4;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.clock-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.match-console button {
+    cursor: pointer;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.clock-buttons button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.clock-start,
+.clock-resume {
+    background: var(--royal-gold);
+    color: #171b25;
+}
+
+.clock-pause {
+    background: #43516c;
+    color: white;
+}
+
+.clock-close {
+    background: #773d49;
+    color: white;
+}
+
+.clock-reset {
+    margin-top: 14px;
+    padding: 8px 15px;
+    border: 1px solid #536078;
+    border-radius: 8px;
+    background: transparent;
+    color: #c1c8d6;
+    font-size: 10px;
+}
+
+/* SELEZIONE SQUADRE */
+
+.match-team-selectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.match-team-selectors label,
+.event-form > label {
+    display: block;
+    margin: 0 0 7px;
+    color: #c3bdab;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.match-team-selectors select,
+.event-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #45516a;
+    border-radius: 9px;
+    background: #202c40;
+    color: white;
+    font-size: 13px;
+}
+
+/* TABELLONE */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.score-team {
+    --team-color: #9da5b5;
+    --team-light: #d4d8e2;
+    --team-dark: #394253;
+
+    min-width: 0;
+    padding: 20px 12px;
+    border: 1px solid color-mix(in srgb, var(--team-color), transparent 60%);
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--team-color), transparent 88%),
+        #1a2232
+    );
+    text-align: center;
+    transition: border-color 0.2s;
+}
+
+.team-name {
+    min-height: 20px;
+    color: var(--team-light);
+    font-size: clamp(11px, 2vw, 15px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.score-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin: 15px 0;
+}
+
+.score-number {
+    width: 120px;
+    height: 105px;
+    border: 1px solid var(--team-color);
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--team-color), transparent 82%);
+    color: var(--team-light);
+    font-size: clamp(55px, 8vw, 76px);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 12px var(--team-dark);
+    overflow: hidden;
+}
+
+.score-number.digit-2 {
+    font-size: clamp(43px, 6vw, 58px);
+}
+
+.score-number.digit-3 {
+    font-size: clamp(32px, 5vw, 43px);
+}
+
+.score-minus {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #59647a;
+    border-radius: 8px;
+    background: #303b50;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.score-hint {
+    margin: 12px 0 25px;
+    color: #939db0;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* TIMER SECONDARI */
+
+.team-timers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.timer-control button {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 3px;
+    border: 1px solid #59647a;
+    border-radius: 8px;
+    background: #28344a;
+    color: #e6e9ef;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+.timer-control button.timer-active {
+    border-color: var(--royal-gold);
+    color: var(--royal-gold);
+}
+
+.timer-control button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* EVENTI */
+
+.event-panel {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px solid #354159;
+    border-radius: 15px;
+    background: var(--royal-panel);
+}
+
+.event-form {
+    margin-top: 20px;
+}
+
+.event-form > label:not(:first-child) {
+    margin-top: 15px;
+}
+
+.event-form select {
+    margin-bottom: 5px;
+}
+
+.autogol-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 13px 0;
+    color: #e5d6a9;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.autogol-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--royal-gold);
+}
+
+.register-event {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--royal-gold);
+    color: #171b25;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.event-message {
+    min-height: 15px;
+    margin-bottom: 0;
+    color: #e4d3a0;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* REGISTRO */
+
+.event-history {
+    margin-top: 25px;
+    padding: 18px;
+    border: 1px solid #354159;
+    border-radius: 15px;
+    background: #192235;
+}
+
+.history-heading h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.history-heading button {
+    padding: 7px 10px;
+    border: 1px solid #59647a;
+    border-radius: 7px;
+    background: transparent;
+    color: #c2c9d7;
+    font-size: 9px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #354159;
+    font-size: 12px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-time {
+    color: var(--royal-gold);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.history-description {
+    color: #dce1ec;
+    text-align: right;
+}
+
+.empty-history {
+    color: #929caf;
+    font-size: 12px;
+    text-align: center;
+    padding: 15px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .match-console {
+        padding: 12px;
+        border-radius: 13px;
+    }
+
+    .match-header h2,
+    .event-heading h2 {
+        font-size: 20px;
+    }
+
+    .match-clock {
+        padding: 20px 8px;
+    }
+
+    .scoreboard {
+        gap: 8px;
+    }
+
+    .score-team {
+        padding: 15px 6px;
+    }
+
+    .score-number {
+        width: min(100%, 95px);
+        height: 82px;
+    }
+
+    .score-minus {
+        width: 27px;
+        height: 30px;
+    }
+
+    .score-actions {
+        gap: 5px;
+    }
+
+    .team-timers {
+        gap: 5px;
+    }
+
+    .timer-control button {
+        font-size: 8px;
+        min-height: 42px;
+    }
+
+    .match-team-selectors {
+        gap: 8px;
+    }
+
+    .match-team-selectors select {
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+
+    .event-panel,
+    .event-history {
+        padding: 14px;
+    }
+
+    .history-item {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .score-number {
+        height: 70px;
+    }
+
+    .score-minus {
+        width: 23px;
+    }
+
+    .team-timers {
+        grid-template-columns: 1fr;
+    }
+
+}
