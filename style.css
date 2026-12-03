@@ -163,6 +163,7 @@ h2 {
 }
 
 /* ================= Griglia Squadre ================= */
+
 .teams {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -234,12 +235,12 @@ h2 {
     background-color: rgba(25, 118, 210, 0.3);
 }
 
-/* Asterisco */
+/* Asterisco numero 3
 tbody tr:nth-child(3) td:first-child .pos-badge::after {
     content: " *";
     color: rgba(255, 0, 0, 0.914);
     font-weight: bold;
-}
+} */
 
 /* ===== BALOON ===== */
 .balloon-tip {
@@ -248,7 +249,7 @@ tbody tr:nth-child(3) td:first-child .pos-badge::after {
   color: #ffeb3b; /* Simbolo ^ Giallo */
   font-weight: bold;
   cursor: pointer;
-  background: #0056b3; /* Sfondo blu dietro al simbolo per farlo leggere (opzionale) */
+  /* background: #0056b3;  Sfondo blu dietro al simbolo per farlo leggere (opzionale) */
   padding: 0 4px;
   border-radius: 3px;
   outline: none; /* Rimuove la linea di focus nativa del browser che su mobile può disturbare visivamente */
@@ -259,10 +260,16 @@ tbody tr:nth-child(3) td:first-child .pos-badge::after {
   content: attr(data-text);
   position: absolute;
   bottom: 130%; left: 50%; transform: translateX(-50%);
-  background: #0056b3; color: #ffeb3b;
-  padding: 6px 10px; border-radius: 4px; font-size: 13px;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s; z-index: 99;
+  background: #0056b3; 
+  color: #ffeb3b;
+  border: 2px solid #ffeb3b; /* ◄ Aggiunto bordo giallo */
+  padding: 6px 10px; 
+  border-radius: 4px; 
+  font-size: 13px;
+  opacity: 0; 
+  pointer-events: none;
+  transition: opacity 0.2s; 
+  z-index: 99;
   
   /* Permette al testo di andare a capo */
   white-space: normal; 
@@ -279,88 +286,238 @@ tbody tr:nth-child(3) td:first-child .pos-badge::after {
 
 
 
-/* Celle Squadra */
+/* ================= CLASSIFICA MODERNA ================= */
+
+.standings-section {
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 1100px;
+}
+
+.standings-section h2 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.standings-subtitle {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.55;
+    margin-bottom: 25px;
+}
+
+/* Contenitore scorrevole */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Tabella */
+
+.standings-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.standings-table th {
+    padding: 15px 10px;
+    font-size: 12px;
+    color: #ffcc00;
+    background: rgba(255,255,255,0.04);
+    letter-spacing: 1px;
+}
+
+.standings-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.standings-table tbody tr {
+    transition: background 0.2s;
+}
+
+.standings-table tbody tr:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+/* Squadre */
+
 .team-cell {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     text-align: left;
-    min-width: 220px;
+    min-width: 180px;
+    font-weight: 600;
 }
+
 .logo-wrapper {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
+
 .logo-wrapper img {
-    max-height: 100%;
     max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
 }
 
-/* Input Invisibili e Integrati */
+/* Input modificabili */
+
 .standings-table input[type="number"] {
-    width: 45px;
-    padding: 6px;
+    width: 42px;
+    padding: 7px 2px;
     background: rgba(255,255,255,0.05);
     border: 1px solid transparent;
     border-radius: 6px;
-    color: #fff;
+    color: white;
     font-family: inherit;
     font-weight: 600;
     text-align: center;
-    transition: all 0.2s;
+    font-size: 13px;
+    transition: 0.2s;
 }
+
+.standings-table input[type="number"]:hover {
+    background: rgba(255,255,255,0.1);
+}
+
 .standings-table input[type="number"]:focus {
-    background: #ffffff;
-    color: #002f6c;
     outline: none;
+    background: white;
+    color: #111;
     border-color: #ffcc00;
 }
 
-/* Badge Posizioni */
+/* Nasconde le frecce degli input */
+
+.standings-table input::-webkit-inner-spin-button,
+.standings-table input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Posizioni */
+
 .pos-badge {
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    line-height: 28px;
+    display: inline-flex;
+    width: 29px;
+    height: 29px;
+    justify-content: center;
+    align-items: center;
     border-radius: 50%;
-    font-weight: 700;
-    font-size: 0.9em;
+    font-weight: 800;
+    background: rgba(255,255,255,0.08);
+    color: white;
 }
 
-.pos-badge.green { 
-    background: rgba(255, 204, 0, 0.2) !important; 
-    color: #ffcc00 !important; 
-    border: 3px solid #04ff00 !important; 
-}
-.pos-badge.gold { 
-    background: rgba(255, 204, 0, 0.2) !important; 
-    color: #ffcc00 !important; 
-    border: 3px solid #ffcc00 !important; 
-}
-.pos-badge.red { 
-    background: rgba(255, 0, 0, 0.2) !important; 
-    color: #ffcc00 !important; 
-    border: 3px solid #ff3333 !important; 
+.pos-badge.yellow {
+    background: rgba(255,204,0,0.16);
+    color: #ffcc00;
+    border: 1px solid #ffcc00;
 }
 
+.pos-badge.green {
+    background: rgba(255,204,0,0.16);
+    color: #26ff00;
+    border: 1px solid #429f00;
+}
 
-/* Info Sotto Classifica */
+.pos-badge.red {
+    background: rgba(255,60,60,0.12);
+    color: #ff6464;
+    border: 1px solid #ff6464;
+}
+
+/* Legenda */
+
+.standings-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 15px;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.standings-legend b {
+    color: #ffcc00;
+}
+
+/* Qualificazioni */
+
 .info-footer-table {
     margin-top: 25px;
-    padding: 15px 20px;
-    background: rgba(255,255,255,0.03);
+    padding: 20px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
     border-radius: 12px;
 }
-.info-footer-table p { margin: 8px 0; font-size: 1em; }
-.highlight { font-weight: 600; border-bottom: 2px solid; padding-bottom: 1px; }
-.highlight.green { color: #04ff00; border-color: #04ff00; }
-.highlight.gold { color: #ffcc00; border-color: #ffcc00; }
-.highlight.red { color: #ff4d4d; border-color: #ff4d4d; }
-.small-notice { font-style: italic; opacity: 0.7; font-size: 0.9em; margin-top: 12px !important; }
+
+.info-footer-table h3 {
+    margin-top: 0;
+    color: #ffcc00;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.info-footer-table p {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.highlight {
+    font-weight: 800;
+    margin-right: 5px;
+}
+
+.highlight.green { color: #26ff00; }
+.highlight.gold { color: #ffcc00; }
+.highlight.red { color: #ff6464; }
+
+.small-notice {
+    opacity: 0.6;
+    font-size: 12px !important;
+    font-style: italic;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .standings-section {
+        padding: 10px;
+    }
+
+    .standings-table th {
+        padding: 12px 7px;
+    }
+
+    .standings-table td {
+        padding: 10px 5px;
+    }
+
+    .standings-legend {
+        justify-content: flex-start;
+        gap: 8px 14px;
+    }
+
+    .info-footer-table {
+        padding: 15px;
+    }
+}
 
 /* ================= Timeline Cronologia Match ================= */
 .matches-timeline {
